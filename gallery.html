@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Image Gallery</title>
+
+<style>
+
+body{
+    background-color:lightblue;
+    text-align:center;
+    font-family:Arial;
+}
+
+h1{
+    color:darkblue;
+}
+
+img{
+    width:500px;
+    max-width:90%;
+    height:300px;
+    border:5px solid white;
+    border-radius:10px;
+}
+
+img:hover{
+    transform:scale(1.05);
+}
+
+button{
+    width:100px;
+    height:40px;
+    font-size:18px;
+    margin:5px;
+    background:blue;
+    color:white;
+}
+
+button:hover{
+    background:red;
+}
+
+@media(max-width:600px){
+
+img{
+width:300px;
+height:200px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Image Gallery</h1>
+
+<!-- Bonus Category Buttons -->
+
+<button onclick="birds()">Birds</button>
+<button onclick="animals()">Animals</button>
+<button onclick="allImages()">All</button>
+
+<br><br>
+
+<img id="photo" src="eagle.jpg">
+
+<h3 id="caption">Eagle</h3>
+
+<br>
+
+<button onclick="previous()">Previous</button>
+<button onclick="next()">Next</button>
+
+<script>
+
+var images=[
+"eagle.jpg",
+"download.jpg",
+"panda.jpg"
+];
+
+var names=[
+"Eagle",
+"Course Thumnail",
+"Panda"
+];
+
+var i=0;
+
+function next(){
+
+i++;
+
+if(i>2){
+i=0;
+}
+
+document.getElementById("photo").src=images[i];
+document.getElementById("caption").innerHTML=names[i];
+
+}
+
+function previous(){
+
+i--;
+
+if(i<0){
+i=2;
+}
+
+document.getElementById("photo").src=images[i];
+document.getElementById("caption").innerHTML=names[i];
+
+}
+
+/* Bonus Category */
+
+function birds(){
+
+document.getElementById("photo").src="eagle.jpg";
+document.getElementById("caption").innerHTML="Eagle";
+i=0;
+
+}
+
+function animals(){
+
+document.getElementById("photo").src="panda.jpg";
+document.getElementById("caption").innerHTML="Panda";
+i=2;
+
+}
+
+function allImages(){
+
+document.getElementById("photo").src="eagle.jpg";
+document.getElementById("caption").innerHTML="Eagle";
+i=0;
+
+}
+
+</script>
+
+</body>
+</html>
